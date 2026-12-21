@@ -1,0 +1,8 @@
+{
+  "version": "2.3",
+  "build": 2,
+  "page": "https://gitee.com/tangzhanyuan/3106/releases/tag/v3.2.12",
+  "ipa": "https://gitee.com/tangzhanyuan/3106/releases/download/v3.2.12/3106-3.2.12-unsigned.ipa",
+  "notes": "ATH IOS / EXTERNAL official release manifest. v2.3 — remote package mirror fix for Apply/Restore.",
+  "published": "2026-12-21"
+}

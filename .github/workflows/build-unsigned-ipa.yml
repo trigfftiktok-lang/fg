@@ -1,0 +1,91 @@
+name: Build unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [3106, main]
+  pull_request:
+    branches: [3106, main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode and project
+        run: |
+          xcodebuild -version
+          xcodebuild -list -project ThreeOneOSSix.xcodeproj || true
+          ls -la ThreeOneOSSix.xcodeproj/ || true
+          ls -la ThreeOneOSSix.xcodeproj/xcshareddata/xcschemes/ 2>/dev/null || echo "no shared schemes yet"
+
+      - name: Policy tests
+        run: |
+          for dir in Tests scripts; do
+            if [[ -d "$dir" ]]; then
+              find "$dir" -type f -name '*.sh' -exec chmod +x {} +
+            fi
+          done
+          bash Tests/run_policy_tests.sh
+
+      - name: Build
+        run: |
+          set -euo pipefail
+          # Prefer shared scheme "3106"; fall back to -target if scheme missing
+          if xcodebuild -list -project ThreeOneOSSix.xcodeproj 2>/dev/null | grep -qE '^\s*3106\s*$'; then
+            BUILD_ARGS=(-project ThreeOneOSSix.xcodeproj -scheme 3106)
+          else
+            echo "Scheme 3106 not listed — using -target 3106"
+            BUILD_ARGS=(-project ThreeOneOSSix.xcodeproj -target 3106)
+          fi
+          xcodebuild "${BUILD_ARGS[@]}" \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/3106.app"
+          if [[ ! -d "$APP" ]]; then
+            echo "Looking for .app under DerivedData..."
+            find "$RUNNER_TEMP/DerivedData" -name "*.app" -type d | head -20
+            exit 1
+          fi
+          VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist")
+          BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP/Info.plist")
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry "3106-${VERSION}-unsigned.ipa" Payload
+          shasum -a 256 "3106-${VERSION}-unsigned.ipa"
+          echo "IPA=3106-${VERSION}-unsigned.ipa" >> "$GITHUB_ENV"
+          echo "IPA_VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "IPA_BUILD=${BUILD}" >> "$GITHUB_ENV"
+
+      - name: Verify artifact matches source
+        run: |
+          APP="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/3106.app"
+          SENTINEL=$(grep -rhoE '"[A-Za-z0-9_./=-]{16,}"' ThreeOneOSSix --include='*.swift' \
+            | head -1 | tr -d '"')
+          if [[ -z "$SENTINEL" ]]; then
+            echo "FAIL: no >=16 byte source sentinel found" >&2
+            exit 1
+          fi
+          COUNT=$(strings "$APP/3106" | grep -cF "$SENTINEL" || true)
+          if [[ "$COUNT" -lt 1 ]]; then
+            echo "FAIL: release artifact missing source sentinel '$SENTINEL'" >&2
+            echo "The packaged binary does not match the current source tree." >&2
+            exit 1
+          fi
+          echo "artifact sentinel OK (sentinel=$SENTINEL count=$COUNT)"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3106-unsigned-ipa
+          path: "3106-*-unsigned.ipa"

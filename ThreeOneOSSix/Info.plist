@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>ATH IOS</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+			<dict>
+				<key>CFBundleTypeName</key>
+				<string>ATH IOS Patch Package</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.qingtang.3106.patch-package</string>
+			</array>
+		</dict>
+			<dict>
+				<key>CFBundleTypeName</key>
+				<string>ATH IOS Config Package</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.qingtang.3106.config-package</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.ath.ios</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>ATH IOS</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.3</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.qingtang.3106.patch-import</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>threeoneossix</string>
+				<string>threeoneosfive</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>2</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>MinimumOSVersion</key>
+	<string>16.0</string>
+		<key>LicenseServerURL</key>
+		<string>https://athcheat.shop</string>
+		<key>ATHAPIBaseURL</key>
+		<string>https://athcheat.shop</string>
+		<key>ATHPackageName</key>
+		<string>com.ath.ios</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>ATH IOS needs access to documents.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>ATH IOS uses the local network to transfer files to and from this device over Wi-Fi.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>ATH IOS needs access to photos for wallpaper customization.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>ATH IOS Patch Package</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.qingtang.3106.patch-package</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>3106</string>
+					<string>3105</string>
+				</array>
+				<key>public.mime-type</key>
+				<string>application/x-3106-patch</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>ATH IOS Config Package</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.qingtang.3106.config-package</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>3106cfg</string>
+				</array>
+				<key>public.mime-type</key>
+				<string>application/x-3106-config</string>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>
